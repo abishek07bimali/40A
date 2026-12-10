@@ -105,3 +105,12 @@ class User(BaseModel):
     def __repr__(self):
         """Developer-friendly text for debugging."""
         return f"<User email={self.email}>"
+
+    def find_all(self, order_by="id"):
+        """Get all records from the table, ordered by a column."""
+        db = Database()
+        results = db.fetch_all(
+            f"SELECT id,name,email FROM {self.table} ORDER BY {order_by}"
+        )
+        db.close()
+        return results

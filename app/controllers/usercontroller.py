@@ -9,7 +9,7 @@
 =============================================================
 """
 
-from flask import render_template, redirect, url_for
+from flask import render_template, redirect, url_for,session
 from app.controllers.basecontroller import BaseController
 from app.models.usermodels import User
 
@@ -42,3 +42,8 @@ class UserController(BaseController):
 
     def login(self):
         return render_template("login.html")
+
+    def dashboard(self):
+        findall=self.user_model.find_all()
+        counts=self.user_model.count_all()
+        return render_template('dashboard.html',findall=findall,counts=counts)
