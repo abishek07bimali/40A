@@ -8,6 +8,6 @@ class UserRoutes:
         self.controller = UserController()
 
     def registerBlueprint(self):
-        self.bp.route("/createusers")(self.controller.createUsers)
-        self.bp.route("/login")(self.controller.login)
+        self.bp.route("/homessss")(self.controller.home)
+        self.bp.route("/loginsssss")(self.controller.login)
         return self.bp
