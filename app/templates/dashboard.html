@@ -2,6 +2,7 @@
 {% block name%} {{super()}}this is my contact page{%endblock%}
 {% block content %}
 <p> this is my dashboard!</p>
+<a href="{{url_for('user.logout')}}">logout</a>
 {{counts}}
 {{findall}}
 {% endblock %}

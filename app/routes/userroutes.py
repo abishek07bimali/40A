@@ -9,6 +9,7 @@ class UserRoutes:
 
     def registerBlueprint(self):
         self.bp.route("/")(self.controller.home)
-        self.bp.route("/login")(self.controller.login)
+        self.bp.route("/login",methods=['POST','GET'])(self.controller.login)
         self.bp.route("/dashboard")(self.controller.dashboard)
+        self.bp.route("/logout")(self.controller.logout)
         return self.bp

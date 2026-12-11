@@ -2,5 +2,10 @@
 {% block name%} {{super()}}this is my contact page{%endblock%}
 {% block content %}
 <p> this is my loginpage!</p>
-<input type="text" name="" value="">
+<form action="" method="POST">
+    <input type="email" name="email" value="">
+    <input type="password" name="password" value="">
+    <input type="submit" value="login">
+
+</form>
 {% endblock %}
