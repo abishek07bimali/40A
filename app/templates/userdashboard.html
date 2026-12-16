@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block name%} {{super()}}this is my contact page{%endblock%}
+{% block content %}
+<p> this is my userdashboard!</p>
+<a href="{{url_for('user.logout')}}">logout</a>
+{{counts}}
+{% endblock %}

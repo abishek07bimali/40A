@@ -5,4 +5,19 @@
 <a href="{{url_for('user.logout')}}">logout</a>
 {{counts}}
 {{findall}}
+
+<table border="1">
+    <tr>
+        <td>
+            
+
+        </td>
+    </tr>
+    <tbody>
+        {% for i in findall%}
+        <tr><td>{{i}}</td>
+        </tr>
+        {% endfor%}
+    </tbody>
+</table>
 {% endblock %}

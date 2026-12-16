@@ -1,6 +1,6 @@
 from flask import Blueprint
 from app.controllers.admincontroller import AdminControlelr
-
+from app.auth import admin_required
 class AdminRoutes:
     def __init__(self):
         """Create the blueprint and controller objects."""
@@ -8,5 +8,5 @@ class AdminRoutes:
         self.admincontroller = AdminControlelr()
 
     def registerBlueprint(self):
-        self.bp.route("/login")(self.admincontroller.login)
+        self.bp.route("/dashboards")(admin_required(self.admincontroller.dashboard))
         return self.bp
