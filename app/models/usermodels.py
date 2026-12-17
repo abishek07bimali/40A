@@ -114,3 +114,12 @@ class User(BaseModel):
         )
         db.close()
         return results
+
+    def find_by_id(self, record_id):
+        """Find a single record by its ID."""
+        db = Database()
+        result = db.fetch_one(
+            f"SELECT id,name,email,role,password FROM {self.table} WHERE id = %s", (record_id,)
+        )
+        db.close()
+        return result

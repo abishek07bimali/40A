@@ -9,4 +9,6 @@ class AdminRoutes:
 
     def registerBlueprint(self):
         self.bp.route("/dashboards")(admin_required(self.admincontroller.dashboard))
+        self.bp.route("/users/edit/<int:userid>", methods=["GET", "POST"])(admin_required(self.admincontroller.edit_user))  # NEW
+
         return self.bp

@@ -4,18 +4,26 @@
 <p> this is my dashboard!</p>
 <a href="{{url_for('user.logout')}}">logout</a>
 {{counts}}
-{{findall}}
 
 <table border="1">
-    <tr>
-        <td>
-            
+    <thead>
+        <tr>
+            <th>id</th>
+            <th>email</th>
+            <th>name</th>
+            <th>actions</th>
 
-        </td>
-    </tr>
+        </tr>
+    </thead>
     <tbody>
         {% for i in findall%}
-        <tr><td>{{i}}</td>
+        <tr>
+            <td>{{i.id}}</td>
+            <td>{{i.email}}</td>
+            <td>{{i.name}}</td>
+            <td> <a href="{{ url_for('admin.edit_user', userid=i.id) }}">Edit</a> 
+           <a href=""> delete</a>
+        </td>
         </tr>
         {% endfor%}
     </tbody>
